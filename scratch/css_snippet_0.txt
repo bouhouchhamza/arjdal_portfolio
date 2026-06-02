@@ -1,0 +1,50 @@
+<USER_REQUEST>
+The line still does not work because it is inside InvestmentSection and gets clipped.
+
+Fix it correctly:
+
+1. Remove inv-line-v2 from InvestmentSection.
+2. Create a shared wrapper around InvestmentSection and MatterSection:
+
+<div className="investment-matter-wrapper">
+  <div className="bridge-line"></div>
+  <InvestmentSection />
+  <MatterSection />
+</div>
+
+3. CSS:
+
+.investment-matter-wrapper {
+  position: relative;
+  overflow: visible;
+}
+
+.bridge-line {
+  position: absolute;
+  left: 37.68%;
+  top: 0;
+  width: 1px;
+  height: calc(var(--investment-height) + 260px);
+  background: rgba(222,248,29,0.08);
+  z-index: 1;
+  pointer-events: none;
+}
+
+InvestmentSection,
+MatterSection {
+  position: relative;
+  z-index: 2;
+}
+
+Important:
+- Do NOT put the line inside InvestmentSection.
+- Do NOT put the line inside MatterSection.
+- Put it in the parent wrapper that contains both sections.
+- Remove overflow hidden from any parent that clips the line.
+- No animation.
+- No scroll effect.
+- The line must visually continue from Investment and stop near the Matter title.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-02T15:54:45+01:00.
+</ADDITIONAL_METADATA>
